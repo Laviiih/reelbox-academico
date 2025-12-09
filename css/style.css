@@ -1,0 +1,380 @@
+/* ----- GERAL ----- */
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #0a0a14, #0b0c2c, #1a1350);
+    background-attachment: fixed;
+    font-family: 'Arial', sans-serif;
+    color: #fff;
+    padding-top: 85px; /* espaço para navbar fixa */
+}
+
+/* ----- MENU (NAVBAR)  ----- */
+.navbar-custom {
+    height: 85px;
+    display: flex;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); /* adiciona isso */
+    background: rgba(10, 10, 14, 0.39);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 0 1rem;
+}
+
+.navbar-custom .nav-link {
+    color: #ffffffd9 !important;
+    font-size: 18px;
+    margin-right: 20px;
+    padding: 12px 8px;
+}
+
+.navbar-custom .nav-link:hover {
+    color: #fff !important;
+}
+
+/* Brand */
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: #ffffff;
+}
+
+.navbar-collapse.show {
+    position:absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.85);
+    padding: 20px 0;
+}
+
+
+
+/* ----- CARDS INSPIRADO NO HBO ----- */
+.card-hbo {
+    width: 100%;
+    height: 390px;
+    border-radius: 8px;
+    background-size: cover;
+    background-position: center;
+    transition: 0.18s ease;
+    border: 2px solid transparent;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    overflow: hidden;
+}
+
+.card-hbo:hover {
+    outline: 2px solid rgba(255,255,255,0.92);
+    transform: scale(1.03);
+    z-index: 6;
+    
+}
+
+
+
+/* ----- GRID ----- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    padding: 30px 40px;
+}
+
+/* ----- SEÇÕES ----- */
+.section-title {
+    font-size: 28px;
+    margin-left: 40px;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: #f3eaff;
+}
+
+/* ----- HERO CAROUSEL ----- */
+.carousel .carousel-item img {
+    height: 68vh;
+    object-fit: cover;
+    filter: brightness(0.58);
+}
+
+/* painel de contêiner pequeno */
+.panel {
+    background: rgba(255,255,255,0.03);
+    padding: 18px;
+    border-radius: 12px;
+    margin: 20px 40px;
+}
+
+
+/* ----- RODAPÉ ----- */
+.footer {
+    margin-top: 60px;
+    padding: 40px;
+    background: rgba(0,0,0,0.35);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.footer a {
+    text-decoration: none;
+    color: #cfcfcf;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.footer a:hover {
+    color: #fff;
+}
+
+
+.footer-copy {
+    width: 100%;
+    text-align: center;
+    margin-top: 30px;
+    color: #bdbdbd;
+    font-size: 13px;
+}
+
+/* Utilidade */
+.container-tight { max-width: 1200px; margin: 0 auto; }
+
+
+
+/* Ajustes responsivos */
+@media (max-width: 992px) {
+    .card-hbo { height: 260px; }
+    .carousel .carousel-item img { height: 50vh; }
+    .section-title { margin-left: 20px; font-size: 22px; }
+    .grid { padding: 20px; gap: 12px; }
+}
+@media (max-width: 576px) {
+    body {
+        padding-top: 70px; /* ajusta o espaço da navbar no celular */
+    }
+    .card-hbo { height: 180px; }
+    .card-hbo.small { height: 140px; }
+    .navbar-custom { height: 70px; padding: 0 0.6rem; }
+    .navbar-custom .nav-link { font-size: 15px; padding: 10px 6px; }
+    .section-title { margin-left: 12px; font-size: 20px; }
+    .destaque-grid .card-hbo {
+        height: 300px;
+    }
+}
+
+
+/* --- TAMANHO MAIOR PARA OS DESTAQUES DA PÁGINA INICIAL --- */
+.destaque-grid .card-hbo {
+    height: 600px;
+}
+
+/* Mantém a navbar fixa e acima de tudo */
+.navbar-custom {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 5000 !important;
+}
+
+/* Faz o menu aberto no celular ficar por cima */
+.navbar-collapse {
+    z-index: 6000 !important;
+}
+
+@media (max-width: 576px) {
+    .navbar-nav {
+        flex-direction: row !important;
+        justify-content: space-around;
+        width: 100%;
+        background: transparent !important;
+    }
+
+    .navbar-nav .nav-link {
+        padding: 8px 10px !important;
+        font-size: 15px;
+    }
+
+    .navbar-collapse {
+        background: rgba(0,0,0,0.7) !important;
+        padding: 10px 0;
+    }
+}
+
+/* ===== CARROSSEL HORIZONTAL APENAS NO CELULAR ===== */
+@media (max-width: 576px) {
+
+    /* container horizontal */
+    .grid-horizontal {
+        display: flex !important;
+        overflow-x: auto;
+        gap: 14px;
+        padding: 10px 12px;
+        scroll-snap-type: x mandatory;
+        flex-wrap: nowrap;
+    }
+
+    .grid-horizontal::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* cada card no formato poster */
+    .grid-horizontal .card-hbo {
+        min-width: 85%;
+        aspect-ratio: 2 / 3;   /* MOSTRA O POSTER INTEIRO */
+        height: auto;
+        border-radius: 14px;
+        background-size: cover;
+        background-position: center;
+        scroll-snap-align: start;
+        flex-shrink: 0;
+    }
+}
+
+/* ===== DEIXA O DESKTOP NORMAL ===== */
+@media (min-width: 577px) {
+    .grid-horizontal {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+        padding: 30px 40px;
+    }
+}
+
+
+
+/* ===== SETA INDICATIVA SOMENTE NO MOBILE ===== */
+@media (max-width: 576px) {
+
+    .grid-horizontal {
+        position: relative;
+    }
+
+    /* seta indicativa */
+    .scroll-hint {
+        position: absolute;
+        right: 6px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 28px;
+        color: rgba(255,255,255,0.6);
+        pointer-events: none;
+        animation: hintMove 1.4s infinite ease-in-out;
+        z-index: 9999;
+    }
+
+    @keyframes hintMove {
+        0% { transform: translate(0, -50%); opacity: 0.3; }
+        50% { transform: translate(6px, -50%); opacity: 0.9; }
+        100% { transform: translate(0, -50%); opacity: 0.3; }
+    }
+}
+
+
+
+@media (max-width: 576px) {
+
+    /* container vira carrossel horizontal */
+    .grid-horizontal {
+        display: flex !important;
+        overflow-x: auto;
+        gap: 14px;
+        padding: 12px;
+        scroll-snap-type: x mandatory;
+        flex-wrap: nowrap;
+        position: relative;
+    }
+
+    .grid-horizontal::-webkit-scrollbar { display: none; }
+
+    /* cada card vira poster grande */
+    .grid-horizontal .card-hbo.small {
+        min-width: 75%;      
+        aspect-ratio: 2/3;   /* poster inteiro */
+        height: auto;
+        background-size: cover;
+        background-position: center;
+        border-radius: 14px;
+        scroll-snap-align: start;
+        flex-shrink: 0;
+    }
+
+    /* seta indicativa */
+    .scroll-hint {
+        position: absolute;
+        right: 8px;
+        top: 40%;
+        font-size: 32px;
+        color: rgba(255,255,255,0.7);
+        pointer-events: none;
+        animation: hintMove 1.4s infinite ease-in-out;
+        z-index: 99;
+    }
+
+    @keyframes hintMove {
+        0% { transform: translate(0, -50%); opacity: 0.3; }
+        50% { transform: translate(8px, -50%); opacity: 1; }
+        100% { transform: translate(0, -50%); opacity: 0.3; }
+    }
+}
+
+/* ========================== */
+/*     DESKTOP = GRID NORMAL  */
+/* ========================== */
+
+@media (min-width: 577px) {
+    .grid-horizontal {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+        padding: 30px 40px;
+    }
+
+    /* esconde seta no desktop */
+    .scroll-hint {
+        display: none !important;
+    }
+}
+
+.series-rect {
+    width: 100%;
+    height: 180px !important;
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+}
+
+
+.series-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    padding: 30px 40px;
+}
+
+.series-card {
+    width: 100%;
+    height: 180px;
+    border-radius: 12px;
+    background-size: cover;
+    background-position: center;
+    transition: .2s;
+}
+
+/* Ajuste do carrossel para celular */
+@media (max-width: 767px) {  /* telas menores que 768px */
+  #carouselExample .carousel-item img {
+    height: 300px; /* altura desejada para celular */
+    object-fit: cover; /* mantém a proporção e corta o excesso */
+  }
+}
+    /* cada card vira poster grande */
+    .grid-horizontal .card-hbo {
+        min-width: 75%;      /* largura do card no celular */
+        aspect-ratio: 2/3;   /* mantém proporção do poster */
+        height: auto;
+        border-radius: 14px;
+        background-size: cover;
+        background-position: center;
+        scroll-snap-align: start;
+        flex-shrink: 0;
+    }
